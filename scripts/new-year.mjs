@@ -144,7 +144,45 @@ function updateConstantsFile(constantsSrc, year, location) {
   };
 }
 
-function scaffoldChampionshipYear(sourceYear, targetYear, dateStr) {
+function getEntryDisplayName(location) {
+  const parts = location.split(",").map((part) => part.trim()).filter(Boolean);
+  const countryOrPlace = parts[parts.length - 1] ?? location;
+  return `Entering ${countryOrPlace}`;
+}
+
+function normalizeSectionName(pageName, sectionName) {
+  if (pageName === "travel" && /^entering-/i.test(sectionName)) {
+    return "entry";
+  }
+  return sectionName;
+}
+
+function writeNormalizedPageOrder(srcOrderPath, dstOrderPath, pageName, location) {
+  if (!fs.existsSync(srcOrderPath)) return;
+
+  if (pageName !== "travel") {
+    fs.copyFileSync(srcOrderPath, dstOrderPath);
+    return;
+  }
+
+  const rawOrder = JSON.parse(fs.readFileSync(srcOrderPath, "utf8"));
+  const normalizedOrder = {};
+  for (const [key, value] of Object.entries(rawOrder)) {
+    const normalizedKey = normalizeSectionName(pageName, key);
+    if (normalizedKey === "entry") {
+      normalizedOrder[normalizedKey] = {
+        ...value,
+        display_name: getEntryDisplayName(location),
+      };
+    } else {
+      normalizedOrder[normalizedKey] = value;
+    }
+  }
+
+  fs.writeFileSync(dstOrderPath, `${JSON.stringify(normalizedOrder, null, 2)}\n`, "utf8");
+}
+
+function scaffoldChampionshipYear(sourceYear, targetYear, location, dateStr) {
   const sourceDir = path.join(CHAMPIONSHIP_ROOT, sourceYear);
   const targetDir = path.join(CHAMPIONSHIP_ROOT, targetYear);
 
@@ -183,18 +221,22 @@ function scaffoldChampionshipYear(sourceYear, targetYear, dateStr) {
     createdPages++;
 
     const pageOrderSrc = path.join(srcPageDir, "order.json");
-    if (fs.existsSync(pageOrderSrc)) {
-      fs.copyFileSync(pageOrderSrc, path.join(dstPageDir, "order.json"));
-    }
+    writeNormalizedPageOrder(
+      pageOrderSrc,
+      path.join(dstPageDir, "order.json"),
+      pageDirent.name,
+      location
+    );
 
     const sectionEntries = fs.readdirSync(srcPageDir, { withFileTypes: true });
     for (const sectionDirent of sectionEntries) {
       if (!sectionDirent.isDirectory()) continue;
 
-      const dstSectionDir = path.join(dstPageDir, sectionDirent.name);
+      const targetSectionName = normalizeSectionName(pageDirent.name, sectionDirent.name);
+      const dstSectionDir = path.join(dstPageDir, targetSectionName);
       fs.mkdirSync(dstSectionDir, { recursive: true });
 
-      const mdFilename = `${dateStr}_${sectionDirent.name}.md`;
+      const mdFilename = `${dateStr}_${targetSectionName}.md`;
       fs.writeFileSync(path.join(dstSectionDir, mdFilename), PLACEHOLDER_MD, "utf8");
       createdSections++;
     }
@@ -229,6 +271,7 @@ function main() {
   const { targetDir, createdPages, createdSections } = scaffoldChampionshipYear(
     sourceYear,
     year,
+    location,
     dateStr
   );
 
