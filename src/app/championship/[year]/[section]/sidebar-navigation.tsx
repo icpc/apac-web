@@ -49,11 +49,13 @@ export const SidebarNavigation = ({
   items,
   year,
   navigationItems,
+  sectionsByYear,
   hideDesktopSidebar = false
 }: {
   items: SubSectionContent[],
   year: string,
   navigationItems: ChampionshipNavItem[],
+  sectionsByYear: Record<string, string[]>,
   hideDesktopSidebar?: boolean
 }) => {
   const router = useRouter();
@@ -281,10 +283,14 @@ export const SidebarNavigation = ({
                   <StyledDropdown
                     value={year}
                     onValueChange={(y) => {
-                      // Extract current section from pathname - same logic as ChampionshipLayout
-                      const pathSegments = pathname.split('/');
-                      const currentSection = pathSegments[pathSegments.length - 1] || 'information';
-                      router.push(`/championship/${y}/${currentSection}`);
+                      const currentSection = pathname.split('/').filter(Boolean).pop() || 'information';
+                      const targetSections = sectionsByYear[y] ?? [];
+                      if (currentSection === 'changelogs' || targetSections.includes(currentSection)) {
+                        router.push(`/championship/${y}/${currentSection}`);
+                        return;
+                      }
+                      const fallbackSection = targetSections[0] ?? 'information';
+                      router.push(`/championship/${y}/${fallbackSection}`);
                     }}
                     options={AVAILABLE_YEARS.map((y) => ({ value: y, label: y }))}
                     placeholder={year}

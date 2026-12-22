@@ -46,6 +46,7 @@ export default function ChampionshipClient({
   subfolderContentsArray,
   year,
   navigationItems,
+  sectionsByYear,
   pageTopTitle,
   pageTopSlug,
   showSubfolderTitles
@@ -53,6 +54,7 @@ export default function ChampionshipClient({
   subfolderContentsArray: SubSectionContent[];
   year: string;
   navigationItems: ChampionshipNavItem[];
+  sectionsByYear: Record<string, string[]>;
   pageTopTitle: string;
   pageTopSlug: string;
   showSubfolderTitles: boolean;
@@ -77,6 +79,7 @@ export default function ChampionshipClient({
           items={subfolderContentsArray}
           year={year}
           navigationItems={navigationItems}
+          sectionsByYear={sectionsByYear}
         />
         <main className="flex-1 md:ml-8">
           <div className="mb-8 mt-10">

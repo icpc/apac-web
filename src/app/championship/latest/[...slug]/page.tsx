@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { LATEST_YEAR } from '@/lib/constants';
-import { getChampionshipSections } from '@/lib/championship-data';
+import { getChampionshipNavItems } from '@/lib/championship-data';
 
 export const dynamic = "force-static";
 
@@ -13,6 +13,6 @@ export default async function ChampionshipLatestPage({ params }: { params: Promi
 }
 
 export async function generateStaticParams() {
-  const sections = await getChampionshipSections(LATEST_YEAR);
-  return sections.map((section) => ({ slug: [section] as string[] }));
+  const navItems = await getChampionshipNavItems(LATEST_YEAR);
+  return navItems.map((item) => ({ slug: [item.path] as string[] }));
 }

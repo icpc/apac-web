@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation';
 import { AVAILABLE_YEARS } from "@/lib/constants";
 import ChampionshipClient from './championship-client';
-import { getChampionshipNavItems, getChampionshipSections, getSectionSubfolderContents } from "@/lib/championship-data";
+import {
+  getAvailableSectionsByYear,
+  getChampionshipNavItems,
+  getSectionSubfolderContents,
+} from "@/lib/championship-data";
 
 const slugify = (text: string): string => {
   return text
@@ -20,16 +24,19 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ y
     notFound();
   }
 
-  const subfolderContentsArray = await getSectionSubfolderContents(year, section);
-  const sections = await getChampionshipSections(year);
+  const [subfolderContentsArray, navigationItems, sectionsByYear] = await Promise.all([
+    getSectionSubfolderContents(year, section),
+    getChampionshipNavItems(year),
+    getAvailableSectionsByYear(),
+  ]);
 
-  if (!sections.includes(section) || subfolderContentsArray.length === 0) {
+  const matchedNavItem = navigationItems.find((item) => item.path === section);
+
+  if (!matchedNavItem || subfolderContentsArray.length === 0) {
     notFound();
   }
 
-  const navigationItems = await getChampionshipNavItems(year);
-  const matchedNavItem = navigationItems.find((item) => item.path === section);
-  const pageTopTitle = matchedNavItem?.label ?? (section.charAt(0).toUpperCase() + section.slice(1));
+  const pageTopTitle = matchedNavItem.label;
   const pageTopSlug = slugify(section);
   const showSubfolderTitles = subfolderContentsArray.length > 1;
 
@@ -38,6 +45,7 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ y
       subfolderContentsArray={subfolderContentsArray}
       year={year}
       navigationItems={navigationItems}
+      sectionsByYear={sectionsByYear}
       pageTopTitle={pageTopTitle}
       pageTopSlug={pageTopSlug}
       showSubfolderTitles={showSubfolderTitles}
@@ -48,8 +56,8 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ y
 export async function generateStaticParams() {
   const params: { year: string; section: string }[] = [];
   for (const year of AVAILABLE_YEARS) {
-    const sections = await getChampionshipSections(year);
-    params.push(...sections.map((section) => ({ year, section })));
+    const navItems = await getChampionshipNavItems(year);
+    params.push(...navItems.map((item) => ({ year, section: item.path })));
   }
   return params;
 }

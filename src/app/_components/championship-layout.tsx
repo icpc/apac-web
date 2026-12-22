@@ -17,9 +17,10 @@ interface ChampionshipLayoutProps {
   children: React.ReactNode;
   year: string;
   navigationItems: ChampionshipNavItem[];
+  sectionsByYear: Record<string, string[]>;
 }
 
-export default function ChampionshipLayout({ children, year, navigationItems }: ChampionshipLayoutProps) {
+export default function ChampionshipLayout({ children, year, navigationItems, sectionsByYear }: ChampionshipLayoutProps) {
   const pathname = usePathname();
   const basePath = `/championship/${year}`;
 
@@ -77,8 +78,13 @@ export default function ChampionshipLayout({ children, year, navigationItems }: 
 
   // Handle year change
   const handleYearChange = (newYear: string) => {
-    const path = pathname.replace(/\/\d{4}\//, `/${newYear}/`);
-    router.push(path);
+    const targetSections = sectionsByYear[newYear] ?? [];
+    if (currentSection === 'changelogs' || targetSections.includes(currentSection)) {
+      router.push(`/championship/${newYear}/${currentSection}`);
+      return;
+    }
+    const fallbackSection = targetSections[0] ?? 'information';
+    router.push(`/championship/${newYear}/${fallbackSection}`);
   };
 
   // Handle sidebar toggle

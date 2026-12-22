@@ -5,7 +5,11 @@ import { notFound } from 'next/navigation';
 import { AVAILABLE_YEARS } from "@/lib/constants";
 import Divider from '@/app/_components/divider';
 import { SidebarNavigation } from '../[section]/sidebar-navigation';
-import { getChampionshipNavItems, getChampionshipSections, type ChampionshipNavItem } from '@/lib/championship-data';
+import {
+  getAvailableSectionsByYear,
+  getChampionshipNavItems,
+  type ChampionshipNavItem,
+} from '@/lib/championship-data';
 
 
 // Types
@@ -89,10 +93,12 @@ const ChangelogPage = ({
   entries,
   year,
   navigationItems,
+  sectionsByYear,
 }: {
   entries: ChangelogEntry[],
   year: string,
   navigationItems: ChampionshipNavItem[],
+  sectionsByYear: Record<string, string[]>,
 }) => (
   <div className="container mx-auto px-4 overflow-x-clip">
     {/* Main Content */}
@@ -101,6 +107,7 @@ const ChangelogPage = ({
         items={[]}
         year={year}
         navigationItems={navigationItems}
+        sectionsByYear={sectionsByYear}
         hideDesktopSidebar={true}
       />
       <main className="flex-1 md:ml-8">
@@ -150,18 +157,26 @@ export default async function ChangelogsPage({ params }: { params: Promise<{ yea
     notFound();
   }
 
-  const [changelogEntries, navigationItems] = await Promise.all([
+  const [changelogEntries, navigationItems, sectionsByYear] = await Promise.all([
     getAllChangelogFiles(year),
     getChampionshipNavItems(year),
+    getAvailableSectionsByYear(),
   ]);
-  return <ChangelogPage entries={changelogEntries} year={year} navigationItems={navigationItems} />;
+  return (
+    <ChangelogPage
+      entries={changelogEntries}
+      year={year}
+      navigationItems={navigationItems}
+      sectionsByYear={sectionsByYear}
+    />
+  );
 }
 
 export async function generateStaticParams() {
   const params: { year: string }[] = [];
   for (const year of AVAILABLE_YEARS) {
-    const sections = await getChampionshipSections(year);
-    if (sections.length > 0) {
+    const navItems = await getChampionshipNavItems(year);
+    if (navItems.length > 0) {
       params.push({ year });
     }
   }
