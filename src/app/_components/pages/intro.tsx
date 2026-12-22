@@ -1,6 +1,6 @@
 "use client";
 
-import { HERO_SUBTITLE, ICPC_APAC } from "@/lib/constants";
+import { HERO_SUBTITLE, ICPC_APAC, LATEST_YEAR } from "@/lib/constants";
 import WideContainer from "@/components/common/wide-container";
 import styles from "@/app/_styles/intro-styles.module.css";
 import { useTheme } from "@/components/common/theme-context";
@@ -39,7 +39,7 @@ export function Intro() {
                 className="h-11 px-6 text-base font-semibold rounded-lg transition-all bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 shadow-sm"
               >
                 <Link href="/championship/latest/information">
-                  Championship Details
+                  {LATEST_YEAR} Championship Details
                 </Link>
               </Button>
               <Link
