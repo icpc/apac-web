@@ -191,6 +191,7 @@ The content guide covers:
 
 ### Quick Reference
 
+- **Scaffold a new year**: `npm run new-year -- <YYYY> "<Location>"` (e.g. `npm run new-year -- 2027 "Tokyo, Japan"`, optional `--date YYYYMMDD`)
 - **Championship content**: `public/pages/championship/{year}/`
 - **Markdown files**: Use date prefix format `YYYYMMDD_filename.md`
 - **Ordering**: Controlled by `order.json` files in each directory

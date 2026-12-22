@@ -14,7 +14,29 @@ This guide explains how to manage content for the ICPC Asia Pacific Championship
 
 ## 1. Adding a New Championship Year
 
-### Steps:
+### Quick Way (Recommended)
+
+Run the scaffold script with the 4-digit year and host city/location:
+
+```bash
+npm run new-year -- 2027 "Tokyo, Japan"
+```
+
+You can also pass an optional `--date YYYYMMDD` flag (defaults to today's local date):
+
+```bash
+npm run new-year -- 2027 "Tokyo, Japan" --date 20261225
+```
+
+This script automatically:
+- Clones the latest year's page/section folder structure and `order.json` files into `public/pages/championship/{YEAR}/`
+- Creates a `{YYYYMMDD}_{section}.md` file containing `"To be announced."` in every section
+- Initializes `sponsors/sponsors.json` with the current `ICPC Global Sponsors` from `public/pages/championship/current-global-sponsors.json`
+- Adds `{ year, location }` to `CHAMPIONSHIPS` (newest-first) and updates `CURRENT_ACADEMIC_YEAR` in `src/lib/constants.ts`
+
+After running the script, review any cloned country-specific section names (for example under `travel/`) and rename them if needed.
+
+### Manual Steps
 
 1. **Create the year directory structure:**
    ```
@@ -35,6 +57,9 @@ This guide explains how to manage content for the ICPC Asia Pacific Championship
    ├── schedule/
    │   ├── order.json
    │   └── {subfolders}/
+   ├── venue/
+   │   ├── order.json
+   │   └── {subfolders}/
    ├── travel/
    │   ├── order.json
    │   └── {subfolders}/
@@ -48,11 +73,17 @@ This guide explains how to manage content for the ICPC Asia Pacific Championship
    **Note**: The sections shown above are standard, but you can customize them by adding, removing, or renaming sections. If you make changes, be sure to update the main `order.json` file accordingly.
 
 2. **Update constants** (`src/lib/constants.ts`):
-   - Add the year to `AVAILABLE_YEARS` array: 
+   - Add the new year at the top of `CHAMPIONSHIPS` (ordered newest-first; the first entry is treated as `LATEST_YEAR`) and update `CURRENT_ACADEMIC_YEAR`:
    ```typescript
-   export const AVAILABLE_YEARS = ['2026', '2025', '2024'];
+   export const CURRENT_ACADEMIC_YEAR = "2026–2027";
+
+   export const CHAMPIONSHIPS: ChampionshipEdition[] = [
+     { year: "2027", location: "Tokyo, Japan" },
+     { year: "2026", location: "Taoyuan, Taiwan" },
+     { year: "2025", location: "Singapore" },
+     { year: "2024", location: "Hanoi, Vietnam" },
+   ];
    ```
-   - Note: Years should be in descending order (newest first)
 
 3. **Create main `order.json`** (`public/pages/championship/{YEAR}/order.json`):
    ```json
@@ -77,12 +108,16 @@ This guide explains how to manage content for the ICPC Asia Pacific Championship
        "order": 5,
        "display_name": "Schedule"
      },
-     "travel": {
+     "venue": {
        "order": 6,
+       "display_name": "Venue"
+     },
+     "travel": {
+       "order": 7,
        "display_name": "Travel"
      },
      "committee": {
-       "order": 7,
+       "order": 8,
        "display_name": "Committee"
      }
    }
