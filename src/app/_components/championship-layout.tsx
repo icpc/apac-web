@@ -7,7 +7,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import Container from "@/components/common/container";
 
 import { AVAILABLE_YEARS } from "@/lib/constants";
-import { getAssetUrl } from '@/lib/base-path';
+import type { ChampionshipNavItem } from '@/lib/championship-data';
 
 import SponsorsGrid from "@/app/_components/pages/sponsors-grid";
 import Divider from './divider';
@@ -16,69 +16,18 @@ import StyledDropdown from '@/components/ui/styled-dropdown';
 interface ChampionshipLayoutProps {
   children: React.ReactNode;
   year: string;
+  navigationItems: ChampionshipNavItem[];
 }
 
-interface OrderConfig {
-  [key: string]: {
-    order: number;
-    "directory_name": string;
-    "display_name": string;
-  }
-}
-
-const defaultNavigationItems = [
-  { label: 'Information', path: 'information' },
-  { label: 'Competition', path: 'competition' },
-  { label: 'Resources', path: 'resources' },
-  { label: 'Teams', path: 'teams' },
-  { label: 'Schedule', path: 'schedule' },
-  { label: 'Venue', path: 'venue' },
-  { label: 'Travel', path: 'travel' },
-  { label: 'Committee', path: 'committee' }
-];
-
-export default function ChampionshipLayout({ children, year }: ChampionshipLayoutProps) {
+export default function ChampionshipLayout({ children, year, navigationItems }: ChampionshipLayoutProps) {
   const pathname = usePathname();
   const basePath = `/championship/${year}`;
 
-  const [navigationItems, setNavigationItems] = useState(defaultNavigationItems);
   const [isScrollable, setIsScrollable] = useState(false);
 
   const currentSection = pathname.split('/').filter(Boolean).pop() || '';
   const currentSectionLabel = navigationItems.find(item => item.path === currentSection)?.label || currentSection;
   const pageTitle = currentSection === 'changelogs' ? 'Change Logs' : currentSectionLabel;
-
-  useEffect(() => {
-
-    // Fetch and process order.json
-    fetch(getAssetUrl(`/pages/championship/${year}/order.json`))
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Order file not found');
-        }
-        return response.json();
-      })
-      .then((orderConfig: OrderConfig) => {
-        // Create map for display names only
-        const displayNameMap = new Map<string, string>();
-
-        Object.values(orderConfig).forEach(item => {
-          displayNameMap.set(item["directory_name"], item["display_name"]);
-        });
-
-        // Only update labels while maintaining original order
-        const updatedItems = defaultNavigationItems.map(item => ({
-          ...item,
-          label: displayNameMap.get(item.path) || item.label
-        }));
-
-        setNavigationItems(updatedItems);
-      })
-      .catch(() => {
-        // If order.json doesn't exist or there's an error, keep original items
-        setNavigationItems(defaultNavigationItems);
-      });
-  }, [year]);
 
   // Scroll for sections
   const scrollContainerRef = useRef<HTMLDivElement>(null);

@@ -12,6 +12,57 @@ export interface SubSectionContent {
   }>;
 }
 
+export interface ChampionshipNavItem {
+  path: string;
+  label: string;
+}
+
+interface OrderEntry {
+  display_name?: string;
+  order?: number;
+}
+
+const formatDisplayName = (dirName: string): string => {
+  return dirName
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+};
+
+const readOrderConfig = async (dirPath: string): Promise<Record<string, OrderEntry>> => {
+  try {
+    const orderJsonPath = path.join(dirPath, "order.json");
+    const orderJson = await fs.readFile(orderJsonPath, "utf8");
+    return JSON.parse(orderJson);
+  } catch {
+    return {};
+  }
+};
+
+export const getChampionshipNavItems = async (year: string): Promise<ChampionshipNavItem[]> => {
+  const yearPath = path.join(process.cwd(), "public", "pages", "championship", year);
+  const orderConfig = await readOrderConfig(yearPath);
+  const sections = await getChampionshipSections(year);
+
+  const validSections: ChampionshipNavItem[] = [];
+  for (const section of sections) {
+    const contents = await getSectionSubfolderContents(year, section);
+    if (contents.length === 0) continue;
+
+    validSections.push({
+      path: section,
+      label: orderConfig[section]?.display_name || formatDisplayName(section),
+    });
+  }
+
+  return validSections.sort((a, b) => {
+    const orderA = orderConfig[a.path]?.order ?? 999;
+    const orderB = orderConfig[b.path]?.order ?? 999;
+    if (orderA !== orderB) return orderA - orderB;
+    return a.path.localeCompare(b.path);
+  });
+};
+
 const formatDate = (dateStr: string): string => {
   return `${dateStr.substring(0, 4)}-${dateStr.substring(4, 6)}-${dateStr.substring(6, 8)}`;
 };

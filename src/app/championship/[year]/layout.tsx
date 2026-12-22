@@ -1,4 +1,5 @@
 import ChampionshipLayout from '@/app/_components/championship-layout';
+import { getChampionshipNavItems } from '@/lib/championship-data';
 
 export default async function Layout({
   children,
@@ -8,10 +9,11 @@ export default async function Layout({
   params: Promise<{ year: string }>; 
 }) {
   const { year } = await params;
+  const navigationItems = await getChampionshipNavItems(year);
 
   return (
-    <ChampionshipLayout year={year}>
+    <ChampionshipLayout year={year} navigationItems={navigationItems}>
       {children}
     </ChampionshipLayout>
   );
-} 
+}

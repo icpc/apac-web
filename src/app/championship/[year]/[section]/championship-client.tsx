@@ -3,6 +3,7 @@
 import { SidebarNavigation } from './sidebar-navigation';
 import SubfolderContent from './subfolder-content';
 import { useEffect } from 'react';
+import type { ChampionshipNavItem } from '@/lib/championship-data';
 
 // Types
 interface SubSectionContent {
@@ -44,12 +45,14 @@ const ContentSection = ({
 export default function ChampionshipClient({
   subfolderContentsArray,
   year,
+  navigationItems,
   pageTopTitle,
   pageTopSlug,
   showSubfolderTitles
 }: {
   subfolderContentsArray: SubSectionContent[];
   year: string;
+  navigationItems: ChampionshipNavItem[];
   pageTopTitle: string;
   pageTopSlug: string;
   showSubfolderTitles: boolean;
@@ -73,6 +76,7 @@ export default function ChampionshipClient({
         <SidebarNavigation
           items={subfolderContentsArray}
           year={year}
+          navigationItems={navigationItems}
         />
         <main className="flex-1 md:ml-8">
           <div className="mb-8 mt-10">

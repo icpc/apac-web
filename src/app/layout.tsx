@@ -1,5 +1,6 @@
 import Footer from "@/app/_components/pages/footer";
-import { ICPC_APAC, SITE_DESCRIPTION } from "@/lib/constants";
+import { AVAILABLE_YEARS, ICPC_APAC, SITE_DESCRIPTION } from "@/lib/constants";
+import { getChampionshipNavItems } from "@/lib/championship-data";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import cn from "classnames";
@@ -33,15 +34,14 @@ export const generateMetadata = (): Metadata => {
   };
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // if (process.env.NODE_ENV === "production") {
-  //   redirect("https://apac.icpc.global/");
-  // }
-//comment
+  const latestYear = AVAILABLE_YEARS[0];
+  const championshipNavItems = latestYear ? await getChampionshipNavItems(latestYear) : [];
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -60,7 +60,7 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider>
-          <Navbar />
+          <Navbar championshipNavItems={championshipNavItems} />
           <div className="min-h-screen my-10" suppressHydrationWarning>{children}</div>
           <Footer />
         </ThemeProvider>

@@ -11,17 +11,15 @@ import { useTheme } from "@/components/common/theme-context";
 import { ChevronDownIcon, Menu, X } from "lucide-react";
 import { getAssetUrl } from "@/lib/base-path";
 
-// Import the single navItems config
-import { navItems } from "@/app/nav-config";
+import { buildNavItems, type MenuItem } from "@/app/nav-config";
+import type { ChampionshipNavItem } from "@/lib/championship-data";
 
-type MenuItem = {
-    label: string;
-    url?: string;
-    enabled?: boolean;
-    children?: MenuItem[];
-};
-
-export default function Navbar() {
+export default function Navbar({
+    championshipNavItems,
+}: {
+    championshipNavItems: ChampionshipNavItem[];
+}) {
+    const navItems = buildNavItems(championshipNavItems);
     const { theme } = useTheme();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const remPaddingSize = 1.5

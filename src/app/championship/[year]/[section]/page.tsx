@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { AVAILABLE_YEARS } from "@/lib/constants";
 import ChampionshipClient from './championship-client';
-import { getChampionshipSections, getSectionSubfolderContents } from "@/lib/championship-data";
+import { getChampionshipNavItems, getChampionshipSections, getSectionSubfolderContents } from "@/lib/championship-data";
 
 const slugify = (text: string): string => {
   return text
@@ -27,7 +27,9 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ y
     notFound();
   }
 
-  const pageTopTitle = section.charAt(0).toUpperCase() + section.slice(1);
+  const navigationItems = await getChampionshipNavItems(year);
+  const matchedNavItem = navigationItems.find((item) => item.path === section);
+  const pageTopTitle = matchedNavItem?.label ?? (section.charAt(0).toUpperCase() + section.slice(1));
   const pageTopSlug = slugify(section);
   const showSubfolderTitles = subfolderContentsArray.length > 1;
 
@@ -35,6 +37,7 @@ export default async function ChampionshipPage({ params }: { params: Promise<{ y
     <ChampionshipClient 
       subfolderContentsArray={subfolderContentsArray}
       year={year}
+      navigationItems={navigationItems}
       pageTopTitle={pageTopTitle}
       pageTopSlug={pageTopSlug}
       showSubfolderTitles={showSubfolderTitles}

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { AVAILABLE_YEARS } from "@/lib/constants";
 import Divider from '@/app/_components/divider';
 import { SidebarNavigation } from '../[section]/sidebar-navigation';
-import { getChampionshipSections } from '@/lib/championship-data';
+import { getChampionshipNavItems, getChampionshipSections, type ChampionshipNavItem } from '@/lib/championship-data';
 
 
 // Types
@@ -85,13 +85,22 @@ const getAllChangelogFiles = async (year: string): Promise<ChangelogEntry[]> => 
 };
 
 // Components
-const ChangelogPage = ({ entries, year }: { entries: ChangelogEntry[], year: string }) => (
+const ChangelogPage = ({
+  entries,
+  year,
+  navigationItems,
+}: {
+  entries: ChangelogEntry[],
+  year: string,
+  navigationItems: ChampionshipNavItem[],
+}) => (
   <div className="container mx-auto px-4 overflow-x-clip">
     {/* Main Content */}
     <div className="flex flex-col md:flex-row">
       <SidebarNavigation
         items={[]}
         year={year}
+        navigationItems={navigationItems}
         hideDesktopSidebar={true}
       />
       <main className="flex-1 md:ml-8">
@@ -141,8 +150,11 @@ export default async function ChangelogsPage({ params }: { params: Promise<{ yea
     notFound();
   }
 
-  const changelogEntries = await getAllChangelogFiles(year);
-  return <ChangelogPage entries={changelogEntries} year={year} />;
+  const [changelogEntries, navigationItems] = await Promise.all([
+    getAllChangelogFiles(year),
+    getChampionshipNavItems(year),
+  ]);
+  return <ChangelogPage entries={changelogEntries} year={year} navigationItems={navigationItems} />;
 }
 
 export async function generateStaticParams() {

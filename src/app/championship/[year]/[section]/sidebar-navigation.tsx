@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronDown, Menu, X, Pin } from "lucide-react";
 import styles from '@/app/_styles/sidebar-nav-styles.module.css';
-import { navItems } from '@/app/nav-config';
+import type { ChampionshipNavItem } from '@/lib/championship-data';
 import { AVAILABLE_YEARS } from "@/lib/constants";
 import StyledDropdown from '@/components/ui/styled-dropdown';
 import Divider from '@/app/_components/divider';
@@ -45,19 +45,15 @@ const extractHeadings = (markdown: string): Heading[] => {
     }));
 };
 
-// Get Championship navigation items
-const getChampionshipNavItems = () => {
-  const championshipItem = navItems.find(item => item.label === "Championship");
-  return championshipItem?.children || [];
-};
-
 export const SidebarNavigation = ({
   items,
   year,
+  navigationItems,
   hideDesktopSidebar = false
 }: {
   items: SubSectionContent[],
   year: string,
+  navigationItems: ChampionshipNavItem[],
   hideDesktopSidebar?: boolean
 }) => {
   const router = useRouter();
@@ -312,32 +308,27 @@ export const SidebarNavigation = ({
                 <div className={`${styles.navigationSection} ${styles.fullWidthSection}`}>
                   <Divider />
                   <div className={styles.championshipButtonsGrid}>
-                    {getChampionshipNavItems().map((item) => {
-                      if (item.url) {
-                        const itemPath = item.url.split('/').pop(); // Get the last part (e.g., 'information' from '/championship/latest/information')
-                        const isActive = pathname.includes(`/${itemPath}`);
-                        // Use current year instead of hardcoded 'latest'
-                        const correctedUrl = `/championship/${year}/${itemPath}`;
-                        return (
-                          <Link
-                            key={item.label}
-                            href={correctedUrl}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              toggleSidebar(false);
-                              router.push(correctedUrl);
-                            }}
-                            className={`${styles.championshipButton} 
-                              ${isActive
-                                ? 'dark:text-primaryAccent-dark text-text-header-secondary border border-text-header-secondary dark:border-primaryAccent-dark bg-primaryAccent/10 dark:bg-primaryAccent-dark/10 '
-                                : 'border border-transparent hover:border-gray-300 hover:bg-transparent dark:hover:border-white dark:hover:bg-transparent'
-                              }`}
-                          >
-                            {item.label}
-                          </Link>
-                        );
-                      }
-                      return null;
+                    {navigationItems.map((item) => {
+                      const isActive = pathname.includes(`/${item.path}`);
+                      const correctedUrl = `/championship/${year}/${item.path}`;
+                      return (
+                        <Link
+                          key={item.path}
+                          href={correctedUrl}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            toggleSidebar(false);
+                            router.push(correctedUrl);
+                          }}
+                          className={`${styles.championshipButton} 
+                            ${isActive
+                              ? 'dark:text-primaryAccent-dark text-text-header-secondary border border-text-header-secondary dark:border-primaryAccent-dark bg-primaryAccent/10 dark:bg-primaryAccent-dark/10 '
+                              : 'border border-transparent hover:border-gray-300 hover:bg-transparent dark:hover:border-white dark:hover:bg-transparent'
+                            }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
                     })}
                   </div>
                   <Divider />
