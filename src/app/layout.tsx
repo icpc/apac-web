@@ -1,5 +1,5 @@
 import Footer from "@/app/_components/pages/footer";
-import { AVAILABLE_YEARS, ICPC_APAC, SITE_DESCRIPTION } from "@/lib/constants";
+import { ICPC_APAC, LATEST_YEAR, SITE_DESCRIPTION } from "@/lib/constants";
 import { getChampionshipNavItems } from "@/lib/championship-data";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -39,8 +39,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const latestYear = AVAILABLE_YEARS[0];
-  const championshipNavItems = latestYear ? await getChampionshipNavItems(latestYear) : [];
+  const championshipNavItems = LATEST_YEAR ? await getChampionshipNavItems(LATEST_YEAR) : [];
 
   return (
     <html lang="en" suppressHydrationWarning>

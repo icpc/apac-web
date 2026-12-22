@@ -12,6 +12,7 @@ export interface ChampionshipEdition {
   location: string;
 }
 
+// Ordered newest-first; the first entry is treated as the latest championship.
 export const CHAMPIONSHIPS: ChampionshipEdition[] = [
   { year: "2026", location: "Taoyuan, Taiwan" },
   { year: "2025", location: "Singapore" },
@@ -19,3 +20,5 @@ export const CHAMPIONSHIPS: ChampionshipEdition[] = [
 ];
 
 export const AVAILABLE_YEARS = CHAMPIONSHIPS.map((c) => c.year);
+
+export const LATEST_YEAR = AVAILABLE_YEARS[0];
