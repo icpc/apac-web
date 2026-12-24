@@ -47,10 +47,10 @@ export function buildNavItems(championshipPages: ChampionshipNavItem[]): MenuIte
         {
             label: "Participate in the Regionals", url: "/regionals"
         },
-        // {
-        //     label: "Contact Us",
-        //     url: "/contact-us",
-        // },
+        {
+            label: "Contact Us",
+            url: "/contact-us",
+        },
     ];
 }
 

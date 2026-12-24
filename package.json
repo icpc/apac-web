@@ -1,7 +1,9 @@
 {
   "private": true,
   "scripts": {
+    "predev": "node scripts/validate-latest-contact.mjs",
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/validate-latest-contact.mjs",
     "build": "next build",
     "start": "next start -p 3000",
     "new-year": "node scripts/new-year.mjs"
