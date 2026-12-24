@@ -17,7 +17,7 @@ A modern, responsive website built with Next.js for the ICPC Asia Pacific Champi
 
 ## Prerequisites
 
-- Node.js 20.0.0 or later
+- Node.js 22.18.0 or later
 - npm or yarn package manager
 
 ## Getting Started

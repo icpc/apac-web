@@ -2,7 +2,7 @@
 
 # Constants
 NVM_VERSION="v0.39.3"
-NODE_VERSION="20"
+NODE_VERSION="22"
 
 # Flags
 VERBOSE=false

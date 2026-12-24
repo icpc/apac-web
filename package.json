@@ -1,9 +1,12 @@
 {
   "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "predev": "node scripts/validate-latest-contact.mjs",
+    "predev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-latest-contact.mjs",
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/validate-latest-contact.mjs",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-latest-contact.mjs",
     "build": "next build",
     "start": "next start -p 3000",
     "new-year": "node scripts/new-year.mjs"
