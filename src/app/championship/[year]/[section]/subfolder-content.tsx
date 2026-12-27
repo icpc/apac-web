@@ -62,6 +62,8 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
 
   // Helper function to render version controls
   const renderVersionControls = (isDiffMode: boolean = false) => {
+    if (!showTitle && !item.lastUpdated) return null;
+
     const hasOnlyOneVersion = !item.previousVersions || item.previousVersions.length === 0;
     const slug = slugify(item.title);
 
@@ -143,20 +145,20 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
     );
 
     return (
-      <>
+      <div className={`flex flex-col transition-all duration-200 ${showTitle ? 'min-h-12 sm:min-h-16' : 'mb-2'}`}>
         {/* Desktop layout */}
         <div className="hidden sm:block">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              {renderTitle()}
+              {showTitle && renderTitle()}
             </div>
-            <div className={`flex items-center gap-2 ${diffState.showVersionDropdown ? '-mt-6' : 'mt-3'}`}>
+            <div className={`flex items-center gap-2 ${showTitle ? (diffState.showVersionDropdown ? '-mt-6' : 'mt-3') : ''}`}>
               <LastUpdatedText date={item.lastUpdated} />
               {renderToggleButton()}
             </div>
           </div>
           {diffState.showVersionDropdown && (
-            <div className="flex justify-end -mt-5">
+            <div className={`flex justify-end ${showTitle ? '-mt-5' : 'mt-1'}`}>
               <div className="relative -top-1">
                 {renderVersionDropdown()}
               </div>
@@ -166,28 +168,30 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
 
         {/* Mobile layout */}
         <div className="sm:hidden">
-          <div className="flex items-center gap-2 mb-2">
-            <h2 className="m-0">
-              {item.title + " "}
-              <CopyTooltip
-                onCopy={handleCopyUrl}
-                showCopiedTooltip={showCopiedTooltip}
-                alignment="center"
-              >
-                🔗
-              </CopyTooltip>
-            </h2>
-          </div>
+          {showTitle && (
+            <div className="flex items-center gap-2 mb-2">
+              <h2 className="m-0">
+                {item.title + " "}
+                <CopyTooltip
+                  onCopy={handleCopyUrl}
+                  showCopiedTooltip={showCopiedTooltip}
+                  alignment="center"
+                >
+                  🔗
+                </CopyTooltip>
+              </h2>
+            </div>
+          )}
           <div className="flex items-center gap-2 mb-2">
             <LastUpdatedText date={item.lastUpdated} />
             {renderToggleButton()}
           </div>
           <div className="block sm:hidden -mt-2">
             {renderVersionDropdown()}
-            <Divider/>
+            {showTitle && <Divider/>}
           </div>
         </div>
-      </>
+      </div>
     );
   };
 
@@ -240,15 +244,11 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
     return (
       <section id={slug} className="pb-2 mt-10 ">
         {showTitle && (
-          <>
-            <div className="mt-8">
-              <Divider />
-            </div>
-            <div className={`flex flex-col transition-all duration-200 min-h-12 sm:min-h-16`}>
-              {renderVersionControls(false)}
-            </div>
-          </>
+          <div className="mt-8">
+            <Divider />
+          </div>
         )}
+        {renderVersionControls(false)}
         <div className="mt-6 sm:mt-0">
           <Content content={parsedContent} />
         </div>
@@ -279,15 +279,11 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
     return (
       <section className="pb-2 mt-10 ">
         {showTitle && (
-          <>
-            <div className="mt-8">
-              <Divider />
-            </div>
-            <div className={`flex flex-col transition-all duration-200 min-h-12 sm:min-h-16`}>
-              {renderVersionControls(true)}
-            </div>
-          </>
+          <div className="mt-8">
+            <Divider />
+          </div>
         )}
+        {renderVersionControls(true)}
         <div className="mt-6 sm:mt-0">
           <Content content={modifyHtmlContent(diffResult)} />
         </div>
