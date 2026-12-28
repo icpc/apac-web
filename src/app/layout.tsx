@@ -2,7 +2,7 @@ import Footer from "@/app/_components/pages/footer";
 import { ICPC_APAC, LATEST_YEAR, SITE_DESCRIPTION } from "@/lib/constants";
 import { getChampionshipNavItems } from "@/lib/championship-data";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
 import cn from "classnames";
 import { ThemeProvider } from "@/components/common/theme-context";
 import { getAssetUrl } from "@/lib/base-path";
@@ -11,7 +11,7 @@ import "./globals.css";
 import Navbar from "./_components/pages/navbar";
 // import { redirect } from "next/navigation";
 
-const inter = Inter({ subsets: ["latin"] });
+const roboto = Roboto({ subsets: ["latin"] });
 
 export const generateMetadata = (): Metadata => {
   const envUrl = process.env.NEXT_PUBLIC_BASE_METADATA_KEY;
@@ -54,7 +54,7 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          inter.className,
+          roboto.className,
           "bg dark:bg-dark bg-fixed dark:text-slate-300"
         )}
       >
