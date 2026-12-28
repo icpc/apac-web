@@ -3,7 +3,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { ChevronRightIcon } from 'lucide-react';
 import Container from "@/components/common/container";
 
 import { AVAILABLE_YEARS } from "@/lib/constants";
@@ -115,7 +114,7 @@ export default function ChampionshipLayout({ children, year, navigationItems, se
                   className="fixed top-24 -left-2 h-10 w-10 flex items-center justify-center rounded-md border border-border-navbar/50 bg-navbar/70 hover:bg-navbar/90 transition-all duration-200 backdrop-blur-lg z-[45] dark:border-border-navbar-dark/50 dark:bg-navbar-dark/70 dark:hover:bg-navbar-dark/90"
                   aria-label="Toggle sidebar"
                 >
-                  <ChevronRightIcon className={`h-5 w-5 text-text-header-primary dark:text-text-header-primary-dark transition-transform duration-200 ${isSidebarOpen ? 'rotate-180' : 'rotate-0'}`} />
+                  <i className={`ti ti-chevron-right text-xl leading-none text-text-header-primary dark:text-text-header-primary-dark transition-transform duration-200 ${isSidebarOpen ? 'rotate-180' : 'rotate-0'}`} aria-hidden="true" />
                 </button>
                 <h1 className="text-3xl font-bold">The {year} Championship</h1>
                 <h2 className="text-3xl font-bold">{pageTitle}</h2>

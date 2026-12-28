@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/common/theme-context";
 import { getAssetUrl } from "@/lib/base-path";
 
 import "./globals.css";
+import "@tabler/icons-webfont/dist/tabler-icons.min.css";
 import Navbar from "./_components/pages/navbar";
 // import { redirect } from "next/navigation";
 

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import { ChevronDownIcon } from 'lucide-react';
 
 interface StyledDropdownProps {
   value: string;
@@ -89,7 +88,7 @@ export default function StyledDropdown({
           className={`${sizeClasses[size]} font-normal text-text-header-secondary bg-white border rounded-md data-[state=open]:rounded-b-none data-[state=open]:border-b-1 ${triggerClassName} align-left`}
         >
           <span className="mr-2">{selectedOption?.label || placeholder}</span>
-          <ChevronDownIcon className="size-3" />
+          <i className="ti ti-chevron-down text-xs leading-none" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent 

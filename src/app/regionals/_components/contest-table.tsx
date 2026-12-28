@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import { RegionalContest } from "@/lib/regionals";
 
 interface ContestTableProps {
@@ -33,7 +32,7 @@ export function ContestTable({ contests }: ContestTableProps) {
                   className="inline-flex items-center gap-1 font-medium"
                 >
                   <span>{contest.websiteLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5 inline flex-shrink-0" />
+                  <i className="ti ti-external-link text-sm leading-none inline flex-shrink-0" aria-hidden="true" />
                 </Link>
               </td>
             </tr>

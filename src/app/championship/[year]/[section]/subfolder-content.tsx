@@ -8,7 +8,6 @@ import diffHtml from '@/lib/diff-html';
 import matter from 'gray-matter';
 import modifyHtmlContent from '@/lib/modify-html-content';
 import VersionControls from '@/app/_components/VersionControls';
-import { InfoIcon, XIcon } from 'lucide-react';
 import { CopyTooltip, InfoTooltip } from '@/components/ui/tooltip';
 
 interface SubSectionContent {
@@ -97,7 +96,7 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
           onCopy={handleCopyUrl}
           showCopiedTooltip={showCopiedTooltip}
         >
-          🔗
+          <i className="ti ti-link text-lg leading-none" aria-hidden="true" />
         </CopyTooltip>
       </h2>
     );
@@ -125,9 +124,9 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
             }`}
           >
             {diffState.showVersionDropdown ? (
-              <XIcon className="size-4" />
+              <i className="ti ti-x text-base leading-none" aria-hidden="true" />
             ) : (
-              <InfoIcon className="size-4" />
+              <i className="ti ti-info-circle text-base leading-none" aria-hidden="true" />
             )}
           </button>
         </InfoTooltip>
@@ -177,7 +176,7 @@ const SubfolderContent = ({ item, showTitle }: SubfolderContentProps) => {
                   showCopiedTooltip={showCopiedTooltip}
                   alignment="center"
                 >
-                  🔗
+                  <i className="ti ti-link text-lg leading-none" aria-hidden="true" />
                 </CopyTooltip>
               </h2>
             </div>

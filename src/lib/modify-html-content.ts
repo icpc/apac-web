@@ -6,7 +6,7 @@ export const modifyHtmlContent = (htmlContent: string): string => {
         `<h$1$2id="$3"$4>
             $5
             <a href="#$3" class="header-link">
-                🔗
+                <i class="ti ti-link" aria-hidden="true"></i>
                 <span class="tooltip" style="top: -20px;">
                     Get url to this section
                 </span>

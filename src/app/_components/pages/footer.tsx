@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { ICPC_APAC } from "@/lib/constants";
 import WideContainer from "@/components/common/wide-container";
 import styles from "@/app/_styles/footer-styles.module.css";
@@ -82,7 +81,7 @@ export function Footer() {
                 </p>
                 <p className="mt-1">
                   <Link href="/contact-us" className={styles.footerLink}>
-                    <Mail className="inline-block w-5 h-5 mr-1" aria-hidden="true" />
+                    <i className="ti ti-mail inline-block text-xl leading-none mr-1 align-middle" aria-hidden="true" />
                     &nbsp;Contact Us
                   </Link>
                 </p>

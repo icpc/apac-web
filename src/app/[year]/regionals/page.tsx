@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
 import Container from "@/components/common/container";
 import { ContestFinder } from "@/app/regionals/_components/contest-finder";
 import {
@@ -80,7 +79,7 @@ export default async function RegionalsYearPage({
               className="text-text-links dark:text-text-links-dark underline font-semibold inline-flex items-center gap-1"
             >
               <span>ICPC Asia Pacific Rules ({cycleData.academicYear})</span>
-              <ExternalLink className="w-3.5 h-3.5 inline" />
+              <i className="ti ti-external-link text-sm leading-none inline" aria-hidden="true" />
             </Link>{" "}
             for the complete set of regulations, including detailed formulas for site scores, university quotas, Championship selection, and World Finals qualification.
           </div>
