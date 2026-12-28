@@ -10,10 +10,10 @@ On-site registration will be open from 15:00 to 19:00 on March 3 (subject to cha
 
 During registration, teams will:
 
-* Verify their identity documents:
-  * Student ID
-  * Passport or other photo ID
-* Receive competition materials
-* Take official team photos
+- Verify their identity documents:
+  - Student ID
+  - Passport or other photo ID
+- Receive competition materials
+- Take official team photos
 
-Teams are encouraged to arrive early, as the registration procedures should be completed before **19:00**. An additional registration session will be held in the early morning of March 4, but time will be limited, so teams are strongly encouraged to complete registration on March 3.
+Teams are encouraged to arrive early, as registration closes at **19:00**. An additional registration session will be held in the early morning of March 4, but time will be limited, so teams are strongly encouraged to complete registration on March 3.

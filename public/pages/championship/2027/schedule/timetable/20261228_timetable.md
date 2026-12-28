@@ -1,4 +1,4 @@
-## Tentative Schedule
+## Schedule
 
 ### March 3 (Wed)
 - Registration (15:00 – 19:00, subject to change) @ Room 213 (1F), Faculty of Engineering Building 2
