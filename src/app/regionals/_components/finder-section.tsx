@@ -37,7 +37,7 @@ export function FinderSection({
                   onCopy={(e) => onCopyUrl(e, id)}
                   showCopiedTooltip={isCopied}
                 >
-                  🔗
+                  <i className="ti ti-link text-lg leading-none" aria-hidden="true" />
                 </CopyTooltip>
               </h2>
             </div>
@@ -51,7 +51,7 @@ export function FinderSection({
                 onCopy={(e) => onCopyUrl(e, id)}
                 showCopiedTooltip={isCopied}
               >
-                🔗
+                <i className="ti ti-link text-lg leading-none" aria-hidden="true" />
               </CopyTooltip>
             </h2>
           </div>

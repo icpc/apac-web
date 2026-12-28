@@ -191,11 +191,13 @@
   animation: slideDown 0.2s ease-out;
 }
 
-.triggerBtn > svg {
+.triggerBtn > svg,
+.triggerBtn > i {
   transition: transform 0.2s ease-in-out;
 }
 
-.triggerBtn[data-state='open'] > svg {
+.triggerBtn[data-state='open'] > svg,
+.triggerBtn[data-state='open'] > i {
   transform: rotate(180deg);
 }
 

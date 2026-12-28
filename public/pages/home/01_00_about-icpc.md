@@ -43,7 +43,7 @@ As this Super-Regional is invitational only, students from universities in West 
 <li>
 <a class="group relative rounded border !border-border/50 dark:!border-border/30 bg-background hover:!bg-background dark:bg-background-dark dark:hover:!bg-background-dark focus-visible:outline-text-header-secondary dark:focus-visible:outline-text-header-secondary-dark" href="https://worldfinals.icpc.global/" target="_blank" rel="noopener noreferrer">
 <span class="qualify-wash pointer-events-none absolute inset-0 rounded bg-text-header-others-cyanalpha/20 group-hover:bg-text-header-others-cyanalpha/30" aria-hidden="true"></span>
-<span class="qualify-external text-text-header-secondary dark:text-text-header-secondary-dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+<span class="qualify-external text-text-header-secondary dark:text-text-header-secondary-dark" aria-hidden="true"><i class="ti ti-external-link text-sm leading-none"></i></span>
 <strong class="text-text-header-secondary dark:text-text-header-secondary-dark">World Finals</strong>
 <span class="qualify-detail text-text-body dark:text-text-body-dark">Compete alongside the best teams from every region.</span>
 </a>

@@ -8,7 +8,6 @@ import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronDown, Menu, X, Pin } from "lucide-react";
 import styles from '@/app/_styles/sidebar-nav-styles.module.css';
 import type { ChampionshipNavItem } from '@/lib/championship-data';
 import { AVAILABLE_YEARS } from "@/lib/constants";
@@ -369,11 +368,11 @@ export const SidebarNavigation = ({
                                 <div className="flex items-center gap-1">
                                   {/* Pin slot (fixed width) */}
                                   <span className="inline-flex h-4 w-4 items-center justify-center">
-                                    <Pin className={`h-3 w-3 ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark opacity-100' : 'opacity-0'}`} />
+                                    <i className={`ti ti-pin text-xs leading-none ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark opacity-100' : 'opacity-0'}`} aria-hidden="true" />
                                   </span>
                                   {/* Chevron slot (fixed width) */}
                                   <span className="inline-flex h-4 w-4 items-center justify-center">
-                                    <ChevronDown className={`${styles.chevronIcon} ${openSections.has(slug) ? 'rotate-180' : ''} ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark' : ''}`} />
+                                    <i className={`ti ti-chevron-down leading-none ${styles.chevronIcon} ${openSections.has(slug) ? 'rotate-180' : ''} ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark' : ''}`} aria-hidden="true" />
                                   </span>
                                 </div>
                               </Button>
@@ -426,7 +425,7 @@ export const SidebarNavigation = ({
                             <div className="flex items-center gap-1">
                               {/* Chevron slot placeholder to align with items that have children */}
                               <span className="inline-flex h-4 w-4 items-center justify-center">
-                                <ChevronDown className={`${styles.chevronIcon} opacity-0`} />
+                                <i className={`ti ti-chevron-down leading-none ${styles.chevronIcon} opacity-0`} aria-hidden="true" />
                               </span>
                             </div>
                           </Button>
@@ -479,11 +478,11 @@ export const SidebarNavigation = ({
                             <div className="flex items-center gap-1">
                               {/* Pin slot (fixed width) */}
                               <span className="inline-flex h-4 w-4 items-center justify-center">
-                                <Pin className={`h-3 w-3 ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark opacity-100' : 'opacity-0'}`} />
+                                <i className={`ti ti-pin text-xs leading-none ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark opacity-100' : 'opacity-0'}`} aria-hidden="true" />
                               </span>
                               {/* Chevron slot (fixed width) */}
                               <span className="inline-flex h-4 w-4 items-center justify-center">
-                                <ChevronDown className={`${styles.chevronIcon} ${openSections.has(slug) ? 'rotate-180' : ''} ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark' : ''}`} />
+                                <i className={`ti ti-chevron-down leading-none ${styles.chevronIcon} ${openSections.has(slug) ? 'rotate-180' : ''} ${pinnedSections.has(slug) ? 'text-text-header-secondary dark:text-text-header-secondary-dark' : ''}`} aria-hidden="true" />
                               </span>
                             </div>
                           </Button>
@@ -532,7 +531,7 @@ export const SidebarNavigation = ({
                           <div className="flex items-center gap-1">
                             {/* Chevron slot placeholder to align with items that have children */}
                             <span className="inline-flex h-4 w-4 items-center justify-center">
-                              <ChevronDown className={`${styles.chevronIcon} opacity-0`} />
+                              <i className={`ti ti-chevron-down leading-none ${styles.chevronIcon} opacity-0`} aria-hidden="true" />
                             </span>
                           </div>
                         </Button>

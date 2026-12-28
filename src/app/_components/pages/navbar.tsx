@@ -8,7 +8,6 @@ import Image from "next/image";
 import styles from "@/app/_styles/navbar-styles.module.css";
 import { ICPC_APAC } from "@/lib/constants";
 import { useTheme } from "@/components/common/theme-context";
-import { ChevronDownIcon, Menu, X } from "lucide-react";
 import { getAssetUrl } from "@/lib/base-path";
 
 import { buildNavItems, type MenuItem } from "@/app/nav-config";
@@ -95,7 +94,7 @@ export default function Navbar({
                                                         : styles.dropdownListSubTrigger
                                                 }
                                             >
-                                                {label} <ChevronDownIcon className={styles.chevronIcon} />
+                                                {label} <i className={`ti ti-chevron-down ${styles.chevronIcon}`} aria-hidden="true" />
                                             </NavigationMenu.Trigger>
                                             <NavigationMenu.Content>
                                                 {renderDesktopMenuItems(children, level + 1)}
@@ -117,6 +116,7 @@ export default function Navbar({
                                         className={styles.dropdownListItem}
                                         onClick={closeMobileMenu}
                                     >
+                                        {item.external && <i className="ti ti-link mr-1.5" aria-hidden="true" />}
                                         {label}
                                     </Link>
                                 ) : (
@@ -154,7 +154,7 @@ export default function Navbar({
                                     onClick={() => toggleDropdown(label)}
                                     className={styles.dropdownButton}
                                 >
-                                    {label} <ChevronDownIcon className={`${styles.chevronIcon} ${openDropdown === label ? styles.chevronRotated : ''}`} />
+                                    {label} <i className={`ti ti-chevron-down ${styles.chevronIcon} ${openDropdown === label ? styles.chevronRotated : ''}`} aria-hidden="true" />
                                 </button>
                                 {openDropdown === label && (
                                     <ul className={`${styles.mobileDropdownList} ${styles.dropdownOpen}`}>
@@ -168,7 +168,7 @@ export default function Navbar({
                                                             onClick={() => toggleSubMenu(subItem.label)}
                                                             className={styles.dropdownButton}
                                                         >
-                                                            {subItem.label} <ChevronDownIcon className={`${styles.chevronIcon} ${openSubMenu === subItem.label ? styles.chevronRotated : ''}`} />
+                                                            {subItem.label} <i className={`ti ti-chevron-down ${styles.chevronIcon} ${openSubMenu === subItem.label ? styles.chevronRotated : ''}`} aria-hidden="true" />
                                                         </button>
                                                         {openSubMenu === subItem.label && (
                                                             <ul className={`${styles.mobileDropdownSubList} ${styles.dropdownOpen}`}>
@@ -183,7 +183,7 @@ export default function Navbar({
                                                                                     onClick={() => toggleSubSubMenu(subSubItem.label)}
                                                                                     className={styles.dropdownButton}
                                                                                 >
-                                                                                    {subSubItem.label} <ChevronDownIcon className={`${styles.chevronIcon} ${openSubSubMenu === subSubItem.label ? styles.chevronRotated : ''}`} />
+                                                                                    {subSubItem.label} <i className={`ti ti-chevron-down ${styles.chevronIcon} ${openSubSubMenu === subSubItem.label ? styles.chevronRotated : ''}`} aria-hidden="true" />
                                                                                 </button>
                                                                                 {openSubSubMenu === subSubItem.label && (
                                                                                     <ul className={`${styles.mobileDropdownSubList} ${styles.dropdownOpen}`}>
@@ -242,10 +242,12 @@ export default function Navbar({
                                                                 className={styles.mobileMenuLink}
                                                                 onClick={closeMobileMenu}
                                                             >
+                                                                {subItem.external && <i className="ti ti-link mr-1.5" aria-hidden="true" />}
                                                                 {subItem.label}
                                                             </Link>
                                                         ) : (
                                                             <span className={styles.mobileMenuLinkDisabled}>
+                                                                {subItem.external && <i className="ti ti-link mr-1.5" aria-hidden="true" />}
                                                                 {subItem.label}
                                                             </span>
                                                         )}
@@ -308,7 +310,7 @@ export default function Navbar({
                             return (
                                 <NavigationMenu.Item key={label}>
                                     <NavigationMenu.Trigger className={styles.triggerBtn}>
-                                        {label} <ChevronDownIcon className={styles.chevronIcon} />
+                                        {label} <i className={`ti ti-chevron-down ${styles.chevronIcon}`} aria-hidden="true" />
                                     </NavigationMenu.Trigger>
                                     <NavigationMenu.Content className={styles.dropdownContent}>
                                         {renderDesktopMenuItems(top.children ?? [])}
@@ -356,7 +358,7 @@ export default function Navbar({
                             onClick={toggleMobileMenu}
                             aria-label="Toggle mobile menu"
                         >
-                            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isMobileMenuOpen ? <i className="ti ti-x text-2xl leading-none" aria-hidden="true" /> : <i className="ti ti-menu-2 text-2xl leading-none" aria-hidden="true" />}
                         </button>
                     </div>
 

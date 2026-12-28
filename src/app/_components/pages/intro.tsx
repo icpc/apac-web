@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { SponsorsCarousel } from "./sponsors-carousel";
 import { getAssetUrl } from "@/lib/base-path";
-import { ArrowRight } from "lucide-react";
 
 export function Intro() {
   const { theme } = useTheme();
@@ -47,7 +46,7 @@ export function Intro() {
                 className="inline-flex items-center gap-1.5 text-base font-medium text-black dark:text-white hover:text-text-links dark:hover:text-text-links-dark transition-colors group"
               >
                 <span className="group-hover:underline underline-offset-4">Explore the regionals</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <i className="ti ti-arrow-right text-base leading-none transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>

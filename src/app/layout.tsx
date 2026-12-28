@@ -2,16 +2,17 @@ import Footer from "@/app/_components/pages/footer";
 import { ICPC_APAC, LATEST_YEAR, SITE_DESCRIPTION } from "@/lib/constants";
 import { getChampionshipNavItems } from "@/lib/championship-data";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
 import cn from "classnames";
 import { ThemeProvider } from "@/components/common/theme-context";
 import { getAssetUrl } from "@/lib/base-path";
 
 import "./globals.css";
+import "@tabler/icons-webfont/dist/tabler-icons.min.css";
 import Navbar from "./_components/pages/navbar";
 // import { redirect } from "next/navigation";
 
-const inter = Inter({ subsets: ["latin"] });
+const roboto = Roboto({ subsets: ["latin"] });
 
 export const generateMetadata = (): Metadata => {
   const envUrl = process.env.NEXT_PUBLIC_BASE_METADATA_KEY;
@@ -54,10 +55,35 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          inter.className,
-          "bg dark:bg-dark bg-fixed dark:text-slate-300"
+          roboto.className,
+          "bg-background dark:bg-background-dark dark:text-slate-300"
         )}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-20 opacity-[0.06] dark:opacity-[0.04]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom right, transparent 55%, black 100%)",
+            maskImage:
+              "linear-gradient(to bottom right, transparent 55%, black 100%)",
+          }}
+        >
+          <div
+            className="h-full w-full bg-text-header-ternary dark:bg-primaryAccent-dark"
+            style={{
+              WebkitMaskImage: `url("${getAssetUrl("/assets/seamless-pattern.svg")}")`,
+              maskImage: `url("${getAssetUrl("/assets/seamless-pattern.svg")}")`,
+              WebkitMaskRepeat: "repeat",
+              maskRepeat: "repeat",
+              WebkitMaskSize: "288px 228px",
+              maskSize: "288px 228px",
+              WebkitMaskPosition: "0 0",
+              maskPosition: "0 0",
+              maskMode: "alpha",
+            }}
+          />
+        </div>
         <ThemeProvider>
           <Navbar championshipNavItems={championshipNavItems} />
           <div className="min-h-screen my-10" suppressHydrationWarning>{children}</div>

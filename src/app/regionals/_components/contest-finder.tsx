@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { ChevronRight, ExternalLink, X } from "lucide-react";
 import StyledDropdown from "@/components/ui/styled-dropdown";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -224,9 +223,10 @@ export function ContestFinder({ cycleData, countries }: ContestFinderProps) {
           className="fixed top-24 -left-2 h-10 w-10 flex items-center justify-center rounded-md border border-border-navbar/50 bg-navbar/70 hover:bg-navbar/90 transition-all duration-200 backdrop-blur-lg z-[45] dark:border-border-navbar-dark/50 dark:bg-navbar-dark/70 dark:hover:bg-navbar-dark/90 md:hidden"
           aria-label="Toggle sidebar"
         >
-          <ChevronRight
-            className={`h-5 w-5 text-text-header-primary dark:text-text-header-primary-dark transition-transform duration-200 ${isSidebarOpen ? "rotate-180" : "rotate-0"
+          <i
+            className={`ti ti-chevron-right text-xl leading-none text-text-header-primary dark:text-text-header-primary-dark transition-transform duration-200 ${isSidebarOpen ? "rotate-180" : "rotate-0"
               }`}
+            aria-hidden="true"
           />
         </button>
 
@@ -251,7 +251,7 @@ export function ContestFinder({ cycleData, countries }: ContestFinderProps) {
                     onClick={() => setIsSidebarOpen(false)}
                     aria-label="Close Navigation"
                   >
-                    <X className="h-5 w-5" />
+                    <i className="ti ti-x text-xl leading-none" aria-hidden="true" />
                   </Button>
                 </div>
               </div>
@@ -399,7 +399,7 @@ export function ContestFinder({ cycleData, countries }: ContestFinderProps) {
                   className="inline-flex items-center gap-1.5 font-medium text-text-link hover:underline dark:text-text-link-dark"
                 >
                   <span>ICPC South Pacific 2026 (sppcontests.org)</span>
-                  <ExternalLink className="w-4 h-4 inline flex-shrink-0" />
+                  <i className="ti ti-external-link text-base leading-none inline flex-shrink-0" aria-hidden="true" />
                 </a>
               </p>
             </FinderSection>
